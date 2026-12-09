@@ -1,22 +1,19 @@
 import os
+from pathlib import Path
 
-# A lazy one-liner with a concrete, visual twist: the robot vacuum bought
-# to avoid cleaning turns its owner into the machine's unpaid butler.
-ENTRY = (
-    "I bought a robot vacuum so I'd never clean again, and now I shuffle "
-    "ahead of it moving chairs, lifting cables, and apologizing when it "
-    "bumps the wall, like its unpaid butler."
+LINE = (
+    "I bought a robot vacuum, then taped its remote to my forehead "
+    "so I could start it by nodding without lifting my phone hand."
 )
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
-    os.chmod(path, 0o644)
+def run():
+    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    destination.mkdir(parents=True, exist_ok=True)
+    entry_file = destination / "entry.txt"
+    entry_file.write_text(LINE, encoding="utf-8", newline="")
+    entry_file.chmod(0o644)
 
 
 if __name__ == "__main__":
-    main()
+    run()
